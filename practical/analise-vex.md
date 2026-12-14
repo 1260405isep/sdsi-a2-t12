@@ -71,14 +71,16 @@ Fonte das descrições: registos do NVD e do GitHub Advisory incluídos na base 
 
 ### Decisão de compressão (fluxo F05) — Joana Ribeiro, 14/12/2026
 
-A telemetria enviada pelos nós de borda para o Kafka é comprimida com Zstd (ou algoritmo equivalente cuja biblioteca seja mantida e não tenha vulnerabilidades conhecidas por corrigir).
+**Decisão (Estágio 2):** a telemetria enviada pelos nós de borda para o Kafka é comprimida com Zstd (ou algoritmo equivalente cuja biblioteca seja mantida e não tenha vulnerabilidades conhecidas por corrigir).
 
-Justificação:
-1. A compressão reduz o volume de telemetria, que no PR-06 ocupa quase todo o crescimento anual de D = 25 TB.
-2. Na análise SBOM do Kafka 3.5.2, a biblioteca zstd-jni 1.5.5-1 não teve correspondências; a lz4-java 1.8.0 teve 8 e o projeto original deixou de ser mantido; a snappy-java 1.1.10.5 teve 3.
+**Justificação (com base no Estágio 1 e em critérios de desenho):**
+1. Orçamento de dados: pelo PR-06, a telemetria ocupa quase todo o crescimento anual de D = 25 TB; sem compressão, não há margem para os restantes dados.
+2. Critério de manutenção: a biblioteca de compressão escolhida deve ser mantida ativamente e não ter vulnerabilidades conhecidas por corrigir.
 3. O fator de compressão real e o custo de processamento devem ser medidos com amostras de telemetria durante a implementação.
 
-Esta decisão não elimina a exposição à biblioteca lz4-java (ver Verificações): o broker continua a aceitar e a descomprimir lotes LZ4 enviados por qualquer produtor autenticado.
+**Confirmação pela análise SBOM (componente prática):**
+- O scan do Kafka 3.5.2 confirma o critério 2: zstd-jni 1.5.5-1 sem correspondências; lz4-java 1.8.0 com 8 (projeto original sem manutenção); snappy-java 1.1.10.5 com 3.
+- A análise mostra também que a decisão não basta: o broker aceita e descomprime lotes LZ4 enviados por qualquer produtor autenticado (ver Verificações V1 e V2), pelo que a lz4-java continua alcançável e tem de ser corrigida por via contratual (Estágio 6).
 
 ## Verificações (fontes consultadas em 14/12/2026)
 
