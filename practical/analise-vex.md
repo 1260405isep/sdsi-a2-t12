@@ -58,3 +58,56 @@ Fonte das descrições: registos do NVD e do GitHub Advisory incluídos na base 
 - Os produtores (gateways) usam compressão LZ4? Com implementação Java ou JNI?
 - A autenticação SCRAM, se usada, é sempre feita sobre TLS?
 - Existe Kafka Connect ou outra forma de terceiros definirem configurações de clientes Kafka?
+## Decisões
+
+### Decisões de arquitetura que afetam a análise (Estágio 2)
+
+| Decisão | Fonte na especificação | Estado |
+|---|---|---|
+| Kafka em modo KRaft com 3 controladores, sem ZooKeeper | Secção 2.9; REQ-DST-03 | Escrito (falta explicitar "sem ZooKeeper" na 2.9 ou no PR-07) |
+| Telemetria: gateway → MQTT 5 → nó de borda → Kafka; os gateways não ligam diretamente ao Kafka | Secção 2.2 (S1, S2); fluxos F04 e F05 | Escrito |
+| Autenticação no Kafka por TLS 1.3 mútuo (mTLS), sem SCRAM | REQ-COM-01 (F05); REQ-COM-03 | Escrito para o F05; falta incluir os fluxos internos do Kafka (Kafka → central, Kafka → arquivo, comunicação entre brokers e controladores) |
+| Sem Kafka Connect; terceiros trocam dados apenas pela plataforma FHIR (S4) | Mensagem da Letícia Alves (14/12/2026) | Por escrever na especificação (proposta: requisito de desativação de componentes não usados) |
+
+### Decisão de compressão (fluxo F05) — Joana Ribeiro, 14/12/2026
+
+A telemetria enviada pelos nós de borda para o Kafka é comprimida com Zstd (ou algoritmo equivalente cuja biblioteca seja mantida e não tenha vulnerabilidades conhecidas por corrigir).
+
+Justificação:
+1. A compressão reduz o volume de telemetria, que no PR-06 ocupa quase todo o crescimento anual de D = 25 TB.
+2. Na análise SBOM do Kafka 3.5.2, a biblioteca zstd-jni 1.5.5-1 não teve correspondências; a lz4-java 1.8.0 teve 8 e o projeto original deixou de ser mantido; a snappy-java 1.1.10.5 teve 3.
+3. O fator de compressão real e o custo de processamento devem ser medidos com amostras de telemetria durante a implementação.
+
+Esta decisão não elimina a exposição à biblioteca lz4-java (ver Verificações): o broker continua a aceitar e a descomprimir lotes LZ4 enviados por qualquer produtor autenticado.
+
+## Verificações (fontes consultadas em 14/12/2026)
+
+### V1. O broker descomprime os lotes recebidos?
+Sim. O broker descomprime os lotes comprimidos para validar cada registo antes de os gravar (por exemplo, verificar que os offsets são crescentes). A validação é feita pela classe LogValidator.
+- Fonte: Apache Kafka, KAFKA-15418 "Update statement on decompression location", https://issues.apache.org/jira/browse/KAFKA-15418
+- Fonte: Apache Kafka, KAFKA-14629 "Performance improvement for Zstd compressed workload", https://issues.apache.org/jira/browse/KAFKA-14629
+
+### V2. O broker pode recusar um algoritmo de compressão?
+Não foi encontrada essa opção. A configuração de tópico compression.type aceita uncompressed, zstd, lz4, snappy, gzip ou producer (manter o algoritmo do produtor). Nenhum valor recusa um algoritmo. Se o tópico usar um algoritmo diferente do produtor, o broker descomprime o lote por completo e volta a comprimi-lo.
+- Fonte: Documentação Apache Kafka 3.5, Topic-Level Configs, https://kafka.apache.org/35/configuration/topic-level-configs/
+- Fonte: KAFKA-15418 (ver V1)
+
+Conclusão: um produtor autenticado (nó de borda) pode enviar um lote LZ4, e o broker executa o código da lz4-java para o validar, mesmo que a configuração normal use Zstd.
+
+### V3. O Kafka 3.5.2 usa a implementação Java ou JNI do LZ4?
+A classe KafkaLZ4BlockInputStream (Kafka 3.5.2) cria o descompressor com LZ4Factory.fastestInstance().safeDecompressor(). O fastestInstance() usa a implementação nativa (JNI) se esta carregar na plataforma e a implementação Java caso contrário. A classe reutiliza o mesmo espaço de descompressão entre blocos e não o limpa explicitamente.
+- Fonte: Apache Kafka 3.5.2, KafkaLZ4BlockInputStream.java, https://github.com/apache/kafka/blob/3.5.2/clients/src/main/java/org/apache/kafka/common/compress/KafkaLZ4BlockInputStream.java
+
+Conclusão: a condição da CVE-2025-66566 (reutilização do espaço de saída sem limpeza) verifica-se no Kafka. A exploração depende de a plataforma usar a implementação Java. Como a especificação não fixa a plataforma do concorrente, assume-se o caso mais desfavorável.
+
+### Consequência para o estado VEX
+
+| CVE | Estado VEX | Justificação |
+|---|---|---|
+| CVE-2025-12183 (lz4-java) | affected | Código alcançável por um produtor autenticado (V1, V2); exige comprometer um nó de borda com certificado válido |
+| CVE-2025-66566 (lz4-java) | affected (posição conservadora) | Condição verificada no código (V3); a implementação usada depende da plataforma, não fixada pela especificação |
+| CVE-2025-27817 (kafka-clients) | not_affected — vulnerable_code_cannot_be_controlled_by_adversary | Sem Kafka Connect; configuração dos clientes controlada só pelo fornecedor (pendente de ficar escrito) |
+| CVE-2024-56128 (kafka_2.13) | not_affected — vulnerable_code_not_in_execute_path | SCRAM não é usado; TLS 1.3 mútuo obrigatório (pendente da inclusão dos fluxos internos do Kafka no REQ-COM-01) |
+| CVE-2023-44981 (zookeeper) | not_affected — vulnerable_code_not_in_execute_path | Kafka em modo KRaft, sem ZooKeeper (secção 2.9, REQ-DST-03) |
+
+Ação contratual derivada (Estágio 6): o fornecedor deve substituir a lz4-java 1.8.0 por versão corrigida (fork mantido) ou atualizar o Kafka para versão que a inclua; a escolha do Zstd não dispensa esta correção.
