@@ -1,0 +1,113 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/1260405isep/sdsi-a2-t12/practical/vex/kafka-3.5.2.openvex.json",
+  "author": "Joana Ribeiro (1260405), grupo T12",
+  "role": "Analista (entidade adjudicante, ULS Porto Atlântico — fictícia)",
+  "timestamp": "2026-12-17T12:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2025-12183",
+        "aliases": [
+          "GHSA-vqf4-7m7x-wgfc"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/apache-kafka@3.5.2?download_url=https://archive.apache.org/dist/kafka/3.5.2/kafka_2.13-3.5.2.tgz",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.lz4/lz4-java@1.8.0"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "O broker descomprime para validação os lotes LZ4 enviados por qualquer produtor autenticado e não permite recusar o algoritmo (verificações V1 e V2 do analise-vex.md); a decisão de usar Zstd não elimina o caminho. Exploração exige um nó de borda comprometido com certificado mTLS válido. Ação: substituir a lz4-java 1.8.0 por versão corrigida (fork mantido) ou atualizar o Kafka antes da aceitação (Estágio 6, Cláusula 6, n.º 5); revogar o certificado de um nó de borda comprometido (REQ-COM-03)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-66566",
+        "aliases": [
+          "GHSA-cmp6-m4wj-q63q"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/apache-kafka@3.5.2?download_url=https://archive.apache.org/dist/kafka/3.5.2/kafka_2.13-3.5.2.tgz",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.lz4/lz4-java@1.8.0"
+            }
+          ]
+        }
+      ],
+      "status": "affected",
+      "action_statement": "Posição conservadora: o Kafka 3.5.2 usa LZ4Factory.fastestInstance().safeDecompressor() e reutiliza o espaço de descompressão sem o limpar (verificação V3); a implementação Java é afetada e é usada se a nativa (JNI) não carregar, o que depende da plataforma do concorrente, não fixada pela especificação. Ação: a mesma da CVE-2025-12183 (Estágio 6, Cláusula 6, n.º 5)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2025-27817",
+        "aliases": [
+          "GHSA-vgq5-3255-v292"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/apache-kafka@3.5.2?download_url=https://archive.apache.org/dist/kafka/3.5.2/kafka_2.13-3.5.2.tgz",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka-clients@3.5.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "A arquitetura não inclui Kafka Connect nem outra forma de terceiros definirem a configuração dos clientes Kafka; a configuração é controlada apenas pelo fornecedor e os terceiros trocam dados pela plataforma FHIR (S4). Componentes não usados desativados (REQ-APP-04)."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2024-56128",
+        "aliases": [
+          "GHSA-p7c9-8xx8-h74f"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/apache-kafka@3.5.2?download_url=https://archive.apache.org/dist/kafka/3.5.2/kafka_2.13-3.5.2.tgz",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.apache.kafka/kafka_2.13@3.5.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "O mecanismo SCRAM não é usado: a autenticação no Kafka é feita por TLS 1.3 mútuo (REQ-COM-01, REQ-COM-03). Segundo o aviso do fabricante, mesmo SCRAM sobre TLS não seria afetado."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2023-44981",
+        "aliases": [
+          "GHSA-7286-pgfv-vxvh"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/apache-kafka@3.5.2?download_url=https://archive.apache.org/dist/kafka/3.5.2/kafka_2.13-3.5.2.tgz",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.apache.zookeeper/zookeeper@3.6.4"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "O Kafka funciona em modo KRaft com 3 controladores, sem ZooKeeper (secção 2.9, REQ-DST-03); a biblioteca está no pacote mas não é executada e é desativada antes da produção (REQ-APP-04)."
+    }
+  ]
+}
