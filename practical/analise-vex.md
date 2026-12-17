@@ -4,13 +4,30 @@ Fonte: grype-kafka-3.5.2.json (Grype 0.122.1; base de dados de 2026-12-14; EPSS 
 
 | # | CVE | Componente | Gravidade (GHSA) | CVSS v4.0 base | EPSS | KEV | Alcançável? | VEX | CVSS v4.0 ambiental | Ordem final |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | CVE-2025-27817 | kafka-clients 3.5.2 | Medium | 6.2 | 0,664 | Não consta (14/12/2026) | a decidir | a decidir | a calcular | |
-| 2 | CVE-2023-44981 | zookeeper 3.6.4 | Critical | a construir (só existe v3.1: 9.1) | 0,018 | Não consta (14/12/2026) | a decidir | a decidir | a calcular | |
-| 3 | CVE-2025-12183 | lz4-java 1.8.0 | High | 8.8 | 0,007 | Não consta (14/12/2026) | a decidir | a decidir | a calcular | |
-| 4 | CVE-2024-56128 | kafka_2.13 3.5.2 | Low | 1.7 | 0,008 | Não consta (14/12/2026) | a decidir | a decidir | a calcular | |
-| 5 | CVE-2025-66566 | lz4-java 1.8.0 | High | 8.2 | 0,006 | Não consta (14/12/2026) | a decidir | a decidir | a calcular | |
+| 1 | CVE-2025-27817 | kafka-clients 3.5.2 | Medium | 6.2 | 0,664 | Não consta (14/12/2026) | Só por administrador do fornecedor (sem Kafka Connect) | not_affected | 4.3 | 3.º |
+| 2 | CVE-2023-44981 | zookeeper 3.6.4 | Critical | 9.1 (construído a partir do v3.1) | 0,018 | Não consta (14/12/2026) | Não (modo KRaft, sem ZooKeeper) | not_affected | 0.0 | 4.º |
+| 3 | CVE-2025-12183 | lz4-java 1.8.0 | High | 8.8 | 0,007 | Não consta (14/12/2026) | Sim, a partir de um nó de borda comprometido | affected | 3.9 | 1.º |
+| 4 | CVE-2024-56128 | kafka_2.13 3.5.2 | Low | 1.7 | 0,008 | Não consta (14/12/2026) | Não (SCRAM não usado; mTLS) | not_affected | 0.0 | 5.º |
+| 5 | CVE-2025-66566 | lz4-java 1.8.0 | High | 8.2 | 0,006 | Não consta (14/12/2026) | Sim, se a plataforma usar a implementação Java (posição conservadora) | affected | 2.1 | 2.º |
 
-Nenhum dos achados consta do catálogo KEV da CISA; a priorização assenta por isso no EPSS e na criticidade do ativo na arquitetura.
+Nenhum dos achados consta do catálogo KEV da CISA; a priorização assenta por isso no estado VEX, no CVSS v4.0 ambiental, no EPSS e na criticidade do ativo na arquitetura.
+## CVSS v4.0 ambiental e ordenação
+
+Pontuações calculadas na calculadora oficial FIRST (first.org/cvss/calculator/4.0), 17/12/2026.
+
+| CVE | Vetor ambiental | Pontuação | Razão das métricas ambientais |
+|---|---|---|---|
+| CVE-2025-12183 | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/CR:H/IR:M/AR:H/MAT:P/MPR:L/MSA:H | 3.9 | MAT:P e MPR:L: o atacante precisa de um nó de borda comprometido com certificado mTLS válido. MSA:H: a indisponibilidade do broker afeta a central e a IA. E:U: não consta do KEV e não se conhece exploit público |
+| CVE-2025-66566 | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:U/CR:H/IR:L/AR:M/MPR:L | 2.1 | MPR:L: exige um produtor autenticado. CR:H: a fuga de memória expõe telemetria de doentes. E:U: não consta do KEV |
+| CVE-2025-27817 | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:U/CR:H/IR:H/AR:M/MAT:P/MPR:H | 4.3 | MPR:H e MAT:P: sem Kafka Connect, só um administrador do fornecedor consegue definir a configuração dos clientes. Este caminho não está ao alcance de um atacante externo (daí not_affected) e é tratado pelo REQ-ACC-04 e pelo REQ-LOG-04 |
+| CVE-2024-56128 | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:U/MVC:N/MVI:N/MVA:N | 0.0 | MVC/MVI/MVA:N: o SCRAM não é usado; a autenticação é por TLS 1.3 mútuo (REQ-COM-01, REQ-COM-03) |
+| CVE-2023-44981 | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:U/MVC:N/MVI:N/MVA:N | 0.0 | MVC/MVI/MVA:N: o ZooKeeper não é executado (modo KRaft, secção 2.9, REQ-DST-03). Vetor base v4.0 construído a partir do v3.1 (9.1), com AT:P porque a autenticação SASL entre nós não está ativa por omissão; CVSS-B v4.0 = 9.1 |
+
+**Regra de ordenação:** (1) estado VEX: os achados alcançáveis por um atacante vêm primeiro; (2) CVSS v4.0 ambiental; (3) EPSS e criticidade do ativo como desempate. O KEV não altera a ordem, porque nenhum achado consta do catálogo.
+
+**Ordem final:** 1.º CVE-2025-12183 · 2.º CVE-2025-66566 · 3.º CVE-2025-27817 · 4.º CVE-2023-44981 · 5.º CVE-2024-56128.
+
+**Comparação com a ordem só por CVSS base** (CVE-2023-44981 9.1 > CVE-2025-12183 8.8 > CVE-2025-66566 8.2 > CVE-2025-27817 6.2 > CVE-2024-56128 1.7): a ordem final é muito diferente. A única vulnerabilidade crítica (CVE-2023-44981) desce do 1.º para o 4.º lugar porque o ZooKeeper não é executado na arquitetura, e as duas vulnerabilidades da lz4-java passam para o topo porque são alcançáveis a partir de um nó de borda comprometido, apesar de terem pontuação ambiental baixa. A CVE-2025-27817 tem o EPSS mais alto (66,4 %), mas fica em 3.º porque, sem Kafka Connect, nenhum atacante externo controla a configuração dos clientes. Se o Kafka Connect vier a ser ativado, esta avaliação tem de ser refeita.
 
 ## Notas por CVE
 
