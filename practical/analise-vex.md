@@ -129,4 +129,4 @@ Conclusão: a condição da CVE-2025-66566 (reutilização do espaço de saída 
 | CVE-2024-56128 (kafka_2.13) | not_affected — vulnerable_code_not_in_execute_path | SCRAM não é usado; TLS 1.3 mútuo obrigatório (pendente da inclusão dos fluxos internos do Kafka no REQ-COM-01) |
 | CVE-2023-44981 (zookeeper) | not_affected — vulnerable_code_not_in_execute_path | Kafka em modo KRaft, sem ZooKeeper (secção 2.9, REQ-DST-03) |
 
-Ação contratual derivada (Estágio 6): o fornecedor deve substituir a lz4-java 1.8.0 por versão corrigida (fork mantido) ou atualizar o Kafka para versão que a inclua; a escolha do Zstd não dispensa esta correção.
+Ação contratual derivada (Estágio 6, Cláusula 6, n.º 5): o fornecedor deve substituir a lz4-java 1.8.0 por versão corrigida (fork mantido) ou atualizar o Kafka para versão que a inclua; a escolha do Zstd não dispensa esta correção.
