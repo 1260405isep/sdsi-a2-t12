@@ -1,0 +1,5 @@
+SHA-512 (kafka_2.13-3.5.2.tgz, verificado com o valor publicado pela Apache):
+229ccc5e3e6b3b9845f59f6e829d70711c5a5a2293f32b6bcabc37350666f874bc7d8f08130f712a1b32915205c10f2847f04908c20d5f7fdb4b62d058c9defe
+
+SHA-256 (kafka-3.5.2-sbom.cdx.json):
+04da1c254376dc2e83afbb99095ace40aa2a2105dae223ac63f79755348dc64d
