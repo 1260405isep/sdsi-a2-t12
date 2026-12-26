@@ -1,0 +1,9 @@
+# Registo de conversas com IA generativa
+
+O enunciado exige o export (ou capturas de ecrã) de **três conversas reais** com ferramentas de IA usadas no trabalho. Uma delas tem de ser a conversa em que foi detetado o erro descrito na parte 4 da ficha de defesa.
+
+| N.º | Ficheiro | Ferramenta | Elemento | Para que foi usada | Contém o erro da ficha de defesa? |
+|---|---|---|---|---|---|
+| 1 | joana-erro-eliminatorios-1.png| Claude (Anthropic) | E1-Joana Ribeiro | Revisão de coerência do plano de aceitação (Estágio 5) com o catálogo de requisitos | Sim |
+| 2 | | | | | |
+| 3 | leticia-erro-catalogo-1.png, leticia-erro-catalogo-2.png, leticia-erro-catalogo-3.png | Claude (Anthropic), Claude Code | E3-Letícia Alves | Arquitetura, riscos e requisitos (Estágios 2 a 4), arrumação do repositório | Sim |
