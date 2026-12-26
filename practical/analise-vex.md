@@ -125,8 +125,8 @@ Conclusão: a condição da CVE-2025-66566 (reutilização do espaço de saída 
 |---|---|---|
 | CVE-2025-12183 (lz4-java) | affected | Código alcançável por um produtor autenticado (V1, V2); exige comprometer um nó de borda com certificado válido |
 | CVE-2025-66566 (lz4-java) | affected (posição conservadora) | Condição verificada no código (V3); a implementação usada depende da plataforma, não fixada pela especificação |
-| CVE-2025-27817 (kafka-clients) | not_affected — vulnerable_code_cannot_be_controlled_by_adversary | Sem Kafka Connect; configuração dos clientes controlada só pelo fornecedor (pendente de ficar escrito) |
-| CVE-2024-56128 (kafka_2.13) | not_affected — vulnerable_code_not_in_execute_path | SCRAM não é usado; TLS 1.3 mútuo obrigatório (pendente da inclusão dos fluxos internos do Kafka no REQ-COM-01) |
+| CVE-2025-27817 (kafka-clients) | not_affected — vulnerable_code_cannot_be_controlled_by_adversary | Sem Kafka Connect (REQ-APP-04); só os administradores definem a configuração dos clientes |
+| CVE-2024-56128 (kafka_2.13) | not_affected — vulnerable_code_not_in_execute_path | SCRAM não é usado; TLS 1.3 mútuo obrigatório, incluindo o tráfego interno do Kafka (REQ-COM-01) |
 | CVE-2023-44981 (zookeeper) | not_affected — vulnerable_code_not_in_execute_path | Kafka em modo KRaft, sem ZooKeeper (secção 2.9, REQ-DST-03) |
 
 Ação contratual derivada (Estágio 6, Cláusula 6, n.º 5): o fornecedor deve substituir a lz4-java 1.8.0 por versão corrigida (fork mantido) ou atualizar o Kafka para versão que a inclua; a escolha do Zstd não dispensa esta correção.
