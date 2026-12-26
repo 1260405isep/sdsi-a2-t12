@@ -4,6 +4,6 @@ O enunciado exige o export (ou capturas de ecrã) de **três conversas reais** c
 
 | N.º | Ficheiro | Ferramenta | Elemento | Para que foi usada | Contém o erro da ficha de defesa? |
 |---|---|---|---|---|---|
-| 1 | joana-erro-eliminatorios-1.png| Claude (Anthropic) | E1-Joana Ribeiro | Revisão de coerência do plano de aceitação (Estágio 5) com o catálogo de requisitos | Sim |
+| 1 | joana-erro-eliminatorios-pedido.png, joana-erro-eliminatorios-erro.png, joana-erro-eliminatorios-deteccao.png, joana-erro-eliminatorios-1.png | Claude (Anthropic) | E1 — Joana Ribeiro | Revisão de coerência do plano de aceitação (Estágio 5) com o catálogo de requisitos | Sim |
 | 2 | | | | | |
 | 3 | leticia-erro-catalogo-1.png, leticia-erro-catalogo-2.png, leticia-erro-catalogo-3.png | Claude (Anthropic), Claude Code | E3-Letícia Alves | Arquitetura, riscos e requisitos (Estágios 2 a 4), arrumação do repositório | Sim |
