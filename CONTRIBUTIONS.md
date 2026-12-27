@@ -22,8 +22,3 @@ Distribuição 4 + 3 + 3: cada domínio tem um só dono e cada elemento tem pelo
 
 O Estágio 1 (estudo preliminar), o relatório final e as conclusões são escritos em conjunto. Cada elemento escreve individualmente a sua ficha de defesa.
 
-## Registo de contribuições
-
-| Data | Elemento | Contribuição |
-|---|---|---|
-| | | |
