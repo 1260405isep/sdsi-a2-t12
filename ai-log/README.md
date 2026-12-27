@@ -4,6 +4,6 @@ O enunciado exige o export (ou capturas de ecrã) de **três conversas reais** c
 
 | N.º | Ficheiro | Ferramenta | Elemento | Para que foi usada | Contém o erro da ficha de defesa? |
 |---|---|---|---|---|---|
-| 1 | joana-erro-eliminatorios-pedido.png, joana-erro-eliminatorios-erro.png, joana-erro-eliminatorios-deteccao.png | Claude (Anthropic) | E1 — Joana Ribeiro | Revisão de coerência do plano de aceitação (Estágio 5) com o catálogo de requisitos | Sim |
+| 1 | joana-erro-eliminatorios-pedido.png, joana-erro-eliminatorios-erro.png, joana-erro-eliminatorios-deteccao.png, ai-log_joana_conversa1.png, ai-log_joana_conversa2.png | Claude (Anthropic) | E1 — Joana Ribeiro | Revisão de coerência do plano de aceitação (Estágio 5) com o catálogo de requisitos; verificação do enunciado (frases escondidas) e organização das tarefas | Sim (capturas joana-erro-eliminatorios-…) |
 | 2 | juliana-erro-R09-conversa.png, juliana-erro-R09-SI-N-6.8.png | Claude (Anthropic) | E2 — Juliana Rocha | Requisitos CRY/PET/RES/REG, riscos R-08 a R-10, árvore C2, plano de aceitação (Estágio 5) e cláusulas (Estágio 6) | Sim |
 | 3 | leticia-erro-catalogo-1.png, leticia-erro-catalogo-2.png, leticia-erro-catalogo-3.png | Claude (Anthropic), Claude Code | E3-Letícia Alves | Arquitetura, riscos e requisitos (Estágios 2 a 4), arrumação do repositório | Sim |
