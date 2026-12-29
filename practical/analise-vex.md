@@ -31,7 +31,7 @@ Pontuações calculadas na calculadora oficial FIRST (first.org/cvss/calculator/
 
 ## Notas por CVE
 
-Fonte das descrições: registos do NVD e do GitHub Advisory incluídos na base de dados do Grype (2026-12-14). A confirmar diretamente no NVD.
+Fonte das descrições: registos do NVD e do GitHub Advisory incluídos na base de dados do Grype (2026-12-14).
 
 ### CVE-2025-27817 — kafka-clients 3.5.2
 - Condição de exploração: configuração do cliente Kafka (parâmetros SASL/OAUTHBEARER) definida por uma parte não confiável; exemplo dado: Kafka Connect através da API REST.
