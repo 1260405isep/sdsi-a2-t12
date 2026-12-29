@@ -35,7 +35,7 @@ S = 1 260 405 + 1 260 406 + 1 260 407 = **3 781 218**
 
 | Pasta | Conteúdo |
 |---|---|
-| `relatorio/` | Rascunhos de cada fase (estágios 1 a 7) |
+| `relatorio/` | Secções do relatório por autora (estágios 1 a 7) |
 | `anexos/` | Catálogo de requisitos e matriz de rastreabilidade (`Catalogo_Requisitos_T12.xlsx`), diagramas (`diagramas/`) e folhas CVSS v4.0 (`cvss/`) |
 | `practical/` | Componente prática: SBOM do Apache Kafka 3.5.x, resultados do *scan* de vulnerabilidades e declarações VEX |
 | `ai-log/` | Conversas com ferramentas de IA generativa usadas no trabalho |
