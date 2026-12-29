@@ -11,6 +11,8 @@ Distribuição 4 + 3 + 3: cada domínio tem um só dono e cada elemento tem pelo
 | **E3 — Letícia Alves** (1260407) | Comunicações seguras · Controlo de acesso e autenticação · Propriedades de sistemas distribuídos | 2 | 1 | 4 + 4 + 4 = 12 |
 | **Total** | | | | **36** |
 
+No catálogo final (`anexos/Catalogo_Requisitos_T12.xlsx`) ficaram **39 requisitos, 12 eliminatórios**: Joana 11, Juliana 14 e Letícia 14 (inclui o REQ-DST-06, acrescentado a 26/12/2026).
+
 ## Papéis de cada elemento
 
 | | E1 — Joana Ribeiro | E2 — Juliana Rocha | E3 — Letícia Alves |
@@ -22,3 +24,27 @@ Distribuição 4 + 3 + 3: cada domínio tem um só dono e cada elemento tem pelo
 
 O Estágio 1 (estudo preliminar), o relatório final e as conclusões são escritos em conjunto. Cada elemento escreve individualmente a sua ficha de defesa.
 
+## Registo de contribuições
+
+| Elemento | Contribuição |
+|---|---|
+| Todas | Mapa de domínios submetido no Moodle |
+| Todas | Estágio 1: estudo preliminar e registo de pressupostos (`relatorio/juliana/01-estudo-preliminar-3.md`) |
+| Letícia Alves | Estágio 2: arquitetura de referência, DFD de nível 0 e 1, modelos de consistência e replicação |
+| Joana Ribeiro | SBOM do Kafka 3.5.2 (Syft 1.57.2) e *scan* (Grype 0.122.1); decisão de compressão Zstd (fluxo F05) |
+| Letícia Alves | Decisão: sem Kafka Connect; terceiros trocam dados só pela plataforma FHIR (S4) |
+| Joana Ribeiro | Análise VEX dos 5 achados e CVSS v4.0 ambiental (`practical/analise-vex.md`, `practical/vex/`) |
+| Letícia Alves | Estágio 3: STRIDE (69 ameaças), consolidação dos 10 riscos e matrizes |
+| Joana Ribeiro | Riscos R-04 a R-07 com CVSS v4.0 e árvore de ataque da carta B1 |
+| Juliana Rocha | Riscos R-08 a R-10 com CVSS v4.0 e árvore de falhas da carta C2 |
+| Letícia Alves | Riscos R-01 a R-03 com CVSS v4.0 |
+| Todas | Estágio 4: catálogo de requisitos e matriz de rastreabilidade, cada uma nos seus domínios |
+| Juliana Rocha | Estágio 5: plano de aceitação e verificação (pentest, exercícios EX-C2 e EX-DR) |
+| Joana Ribeiro | Estágio 5: testes de registos LG-01 a LG-09 |
+| Letícia Alves | Estágio 5: testes de *failover* FO-01 a FO-09 e de interoperabilidade IO-01 a IO-08 |
+| Juliana Rocha | Estágio 6: cláusulas de execução do contrato (Cláusulas 1 a 6) |
+| Joana Ribeiro | Estágio 7: critérios de adjudicação e preço base |
+| Joana Ribeiro | Revisão de coerência do repositório e da redação do prazo de notificação (R-09) |
+| Letícia Alves | REQ-DST-06 e teste FO-10; versões finais da arquitetura, riscos e requisitos |
+| Juliana Rocha | FO-10 no plano de aceitação; catálogo final (39 requisitos); árvore C2 em PNG |
+| Todas | Relatório final, conclusões e fichas de defesa individuais (anexo do relatório) |
