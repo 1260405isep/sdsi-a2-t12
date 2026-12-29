@@ -1,6 +1,6 @@
 # 1. Estudo Preliminar e Registo de Pressupostos
 
-> **Rascunho v0.1** — Tema T12: Rede de hemodiálise com telemetria remota de máquinas de diálise
+> Tema T12: Rede de hemodiálise com telemetria remota de máquinas de diálise
 > Cartas: **A1 – B1 – C2 – D1** · P = 210 000 · U = 300 · D = 25 TB/ano · Componente: Apache Kafka 3.5.x
 > Todas as entidades, locais, valores e incidentes deste documento são **fictícios**, embora inspirados em situações reais.
 
